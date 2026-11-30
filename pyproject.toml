@@ -18,7 +18,7 @@ dependencies = [
     "starlette==1.10.0",
     "uvicorn[standard]==0.54.0",
     "pydantic==2.14.4",
-    "httpx==0.28.1",
+    "httpx==0.29.0",
     "cryptography==50.0.2",
 ]
 # A Docker service, not a library: the private classifier makes any accidental
