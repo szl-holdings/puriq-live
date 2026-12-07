@@ -40,6 +40,14 @@ def test_static_invalid_paths_do_not_return_application_secrets(route):
     assert b"fastapi==" not in response.content
 
 
+def _runtime_pin(name: str) -> str:
+    prefix = f"{name}=="
+    for line in (ROOT / "constraints-runtime.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith(prefix):
+            return line[len(prefix):]
+    raise AssertionError(f"missing runtime pin for {name}")
+
+
 def test_patched_framework_versions_are_installed_in_the_tested_runtime():
-    assert version("fastapi") == "0.165.0"
-    assert version("starlette") == "1.10.0"
+    assert version("fastapi") == _runtime_pin("fastapi")
+    assert version("starlette") == _runtime_pin("starlette")
