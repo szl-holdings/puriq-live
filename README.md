@@ -35,6 +35,10 @@ PURIQ is SZL Holdings' source-bound, read-only market-intelligence surface. It o
 
 **PURIQ contains no wallet connection, custody, account, order, or trading endpoint.** It does not provide personalized investment advice. External observations can be delayed, incomplete, revised, or unavailable.
 
+## Scope and data boundary
+
+PURIQ is a source-bound, read-only market-intelligence surface for public prediction-market quotes, SEC filings, U.S. Treasury rates, and public crypto spot references. It contains no wallet connection, custody, account, order, or trading endpoint. The excerpt does not state a non-clinical, patient-data, PHI, or synthetic-only boundary; those properties are UNKNOWN.
+
 ## Product contract
 
 | Layer | Operational behavior |
@@ -230,3 +234,15 @@ Trading, wallet connections, custody, personalized investment advice, and unatte
 Stephen P. Lutar Jr. · SZL Holdings · ORCID `0009-0001-0110-4173`
 
 Apache-2.0. See `NOTICE` and `CITATION.cff`.
+
+
+
+## What this is NOT
+
+- It does not provide personalized investment advice.
+- Its effectors are disabled.
+- Hatun produces only non-authorizing `REVIEW` or `ABSTAIN` envelopes, and evidence receipts must already exist in the same caller session.
+- Sense uses fixed HTTPS sources only, with no caller-supplied URLs, redirects, or unbounded response bodies.
+- External observations can be delayed, incomplete, revised, or unavailable.
+- A failed source remains `UNAVAILABLE` and is never replaced with fabricated or unlabeled sample data.
+- FastAPI `/docs` and `/redoc` render blank in a browser because the service Content-Security-Policy blocks their public-CDN scripts and styles.
